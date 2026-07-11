@@ -1,6 +1,7 @@
 // ---------- 설정 ----------
 const STORAGE_KEY = 'scoreboard-teams';
-const MATCH_POINT = 50;
+const THRESHOLD_KEY = 'scoreboard-threshold';
+let MATCH_POINT = loadThreshold();
 const ACCENTS = ['#29e0d1', '#d9a441', '#ff6b6b', '#8b7cf6', '#6fe07a', '#ff9a3d'];
 
 let teams = loadTeams();
@@ -10,6 +11,7 @@ const teamGrid = document.getElementById('teamGrid');
 const emptyState = document.getElementById('emptyState');
 const addTeamBtn = document.getElementById('addTeamBtn');
 const resetAllBtn = document.getElementById('resetAllBtn');
+const thresholdInput = document.getElementById('thresholdInput');
 const modalOverlay = document.getElementById('modalOverlay');
 const teamNameInput = document.getElementById('teamNameInput');
 const modalConfirm = document.getElementById('modalConfirm');
@@ -33,6 +35,16 @@ function createDefaultTeams() {
     score: 0,
     color: ACCENTS[i % ACCENTS.length]
   }));
+}
+
+function loadThreshold() {
+  const raw = localStorage.getItem(THRESHOLD_KEY);
+  const value = Number(raw);
+  return raw && !Number.isNaN(value) && value > 0 ? value : 50;
+}
+
+function saveThreshold() {
+  localStorage.setItem(THRESHOLD_KEY, String(MATCH_POINT));
 }
 
 function saveTeams() {
@@ -182,6 +194,25 @@ resetAllBtn.addEventListener('click', () => {
   teams.forEach(t => (t.score = 0));
   saveTeams();
   render();
+});
+
+// ---------- 매치포인트 기준 변경 ----------
+thresholdInput.value = MATCH_POINT;
+
+function applyThresholdChange() {
+  const value = Number(thresholdInput.value);
+  if (!value || Number.isNaN(value) || value <= 0) {
+    thresholdInput.value = MATCH_POINT;
+    return;
+  }
+  MATCH_POINT = value;
+  saveThreshold();
+  render();
+}
+
+thresholdInput.addEventListener('change', applyThresholdChange);
+thresholdInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') thresholdInput.blur();
 });
 
 // ---------- 초기 렌더 ----------

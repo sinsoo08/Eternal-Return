@@ -9,8 +9,8 @@
 
   --gold: #e0b464;
   --cyan: #5cd6cd;
-  --danger: #ff7a7a;
-  --danger-glow: rgba(255, 122, 122, 0.22);
+  --danger: #ff3232;
+  --danger-glow: rgba(255, 50, 50, 0.32);
 
   --font-display: 'Rajdhani', sans-serif;
   --font-body: 'Noto Sans KR', system-ui, sans-serif;
@@ -85,8 +85,47 @@ body {
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.threshold-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-raised);
+  border: 1px solid var(--line-bright);
+  border-radius: 999px;
+  padding: 8px 8px 8px 16px;
+}
+
+.threshold-control label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.threshold-control input {
+  width: 56px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--line);
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  text-align: center;
+  outline: none;
+  transition: border-color .15s ease;
+}
+
+.threshold-control input:focus {
+  border-color: var(--danger);
 }
 
 /* Rounded, soft buttons */
@@ -319,7 +358,8 @@ body {
 /* ---------- Match point state ---------- */
 .team-card.match-point {
   border-color: var(--danger);
-  box-shadow: 0 0 0 1px var(--danger), 0 4px 24px var(--danger-glow);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--danger), 0 4px 28px var(--danger-glow);
 }
 
 .team-card.match-point::before {
@@ -435,6 +475,10 @@ body {
   .header-actions button {
     flex: 1;
     justify-content: center;
+  }
+  .threshold-control {
+    width: 100%;
+    justify-content: space-between;
   }
   .board-title h1 {
     font-size: 28px;
