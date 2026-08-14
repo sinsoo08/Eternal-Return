@@ -142,6 +142,7 @@ body {
   border: none;
   cursor: pointer;
   border-radius: 999px;
+  text-decoration: none;
   transition: transform .15s ease, filter .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 
